@@ -548,11 +548,20 @@ internal sealed class Card
         Option(menu, "투명도 조절…", () => Editors.Opacity(Window, Settings, host.Save));
         var photos = new MenuItem { Header = "배경 사진" };
         Option(photos, "사진 선택…", () => EditBackground(true));
-        var samples = new MenuItem { Header = "예시 배경 (고양이 사진)" };
+        // 예시 배경은 고양이 / 강아지 / 명소 묶음으로 나눠 보여 줍니다.
+        var samples = new MenuItem { Header = "예시 배경" };
+        var groups = new Dictionary<string, MenuItem>();
         foreach (var entry in Editors.Samples)
         {
             var sample = entry;
-            Option(samples, sample.Name + "…", () => EditBackground(true, sample));
+            MenuItem group;
+            if (!groups.TryGetValue(sample.Category, out group))
+            {
+                group = new MenuItem { Header = sample.Category };
+                groups.Add(sample.Category, group);
+                samples.Items.Add(group);
+            }
+            Option(group, sample.Name + "…", () => EditBackground(true, sample));
         }
         photos.Items.Add(samples);
         editPhoto = Option(photos, "사진 확대·위치 조절…", () => EditBackground(false));

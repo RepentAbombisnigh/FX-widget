@@ -11,5 +11,13 @@ CC0 사진은 출처 표기 없이 자유롭게 쓸 수 있지만, 촬영자를 
 | `cat-calico.jpg` | 누워 있는 삼색 고양이 | Sakib MD Nazmush | https://wordpress.org/photos/photo/199689e4fc/ |
 | `cat-window.jpg` | 창밖 보는 아기 고양이 | bdthemes | https://wordpress.org/photos/photo/10065de2f3/ |
 | `cat-white-branch.jpg` | 나무 사이 흰 고양이 | Brandon Zhang | https://wordpress.org/photos/photo/5356a3e916/ |
+| `dog-fluffy-field.jpg` | 들판의 복슬 강아지 | Ricardo Ulate Alpizar | https://wordpress.org/photos/photo/2716aed490/ |
+| `dog-golden-eyes.jpg` | 오드아이 강아지 | kemblystefy | https://wordpress.org/photos/photo/9616af3314/ |
+| `dog-hat.jpg` | 모자 쓴 닥스훈트 | kemblystefy | https://wordpress.org/photos/photo/5246af2451/ |
+| `place-new-york-night.jpg` | 뉴욕 맨해튼 야경 | Manjil Aryal | https://wordpress.org/photos/photo/416a282c7f/ |
+| `place-tokyo-tower.jpg` | 도쿄타워 야경 | eltaller2023 | https://wordpress.org/photos/photo/416ab727dd/ |
+| `place-neuschwanstein.jpg` | 독일 노이슈반슈타인성 | xbullscm | https://wordpress.org/photos/photo/9096af2ae6/ |
+| `place-pisa.jpg` | 이탈리아 피사의 사탑 | Jupa | https://wordpress.org/photos/photo/8286ab03db/ |
+| `place-bangkok-palace.jpg` | 태국 방콕 왕궁 | Bigul Malayi | https://wordpress.org/photos/photo/6756b0a8ee/ |
 
 다른 사진으로 바꾸려면 이 폴더에 `.jpg`를 넣고 `Editors.cs`의 `Samples` 목록에 파일 이름과 기본 확대·위치를 추가한 뒤 다시 빌드하세요.

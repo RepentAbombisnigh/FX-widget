@@ -249,21 +249,32 @@ internal static class Editors
 
     /// <summary>
     /// 실행 파일에 넣어 둔 예시 배경 사진 (samples 폴더, CC0 사진 · 출처는 samples/CREDITS.md).
-    /// 확대·위치 기본값은 고양이 얼굴이 환율 숫자 오른쪽에 오도록 맞춘 값입니다.
+    /// 확대·위치 기본값은 동물 얼굴이나 명소가 환율 숫자 오른쪽에 잘 보이도록 맞춘 값입니다.
     /// </summary>
     public sealed class Sample
     {
-        public readonly string Id, Name;
+        public readonly string Category, Id, Name;
         public readonly double Zoom, X, Y;
-        public Sample(string id, string name, double zoom, double x, double y) { Id = id; Name = name; Zoom = zoom; X = x; Y = y; }
+        public Sample(string category, string id, string name, double zoom, double x, double y)
+        {
+            Category = category; Id = id; Name = name; Zoom = zoom; X = x; Y = y;
+        }
     }
 
     public static readonly Sample[] Samples = {
-        new Sample("cat-black-rock", "바위 위 검은 고양이", 2.6, 0.17, 0.59),
-        new Sample("cat-tabby-floor", "초록 눈 고등어 고양이", 1.5, 0, 0.22),
-        new Sample("cat-calico", "누워 있는 삼색 고양이", 1.35, 0, 0.77),
-        new Sample("cat-window", "창밖 보는 아기 고양이", 1.45, 0, 0.33),
-        new Sample("cat-white-branch", "나무 사이 흰 고양이", 1.4, 0, 0.37)
+        new Sample("고양이", "cat-black-rock", "바위 위 검은 고양이", 2.6, 0.17, 0.59),
+        new Sample("고양이", "cat-tabby-floor", "초록 눈 고등어 고양이", 1.5, 0, 0.22),
+        new Sample("고양이", "cat-calico", "누워 있는 삼색 고양이", 1.35, 0, 0.77),
+        new Sample("고양이", "cat-window", "창밖 보는 아기 고양이", 1.45, 0, 0.33),
+        new Sample("고양이", "cat-white-branch", "나무 사이 흰 고양이", 1.4, 0, 0.37),
+        new Sample("강아지", "dog-fluffy-field", "들판의 복슬 강아지", 1.4, 0, 0.46),
+        new Sample("강아지", "dog-golden-eyes", "오드아이 강아지", 1.1, 0, 0.2),
+        new Sample("강아지", "dog-hat", "모자 쓴 닥스훈트", 1.4, 0, 0.39),
+        new Sample("명소", "place-new-york-night", "뉴욕 맨해튼 야경", 1.3, 0.19, 0.43),
+        new Sample("명소", "place-tokyo-tower", "도쿄타워 야경", 1.0, 0.5, 0.38),
+        new Sample("명소", "place-neuschwanstein", "독일 노이슈반슈타인성", 1.0, 0.5, 0.28),
+        new Sample("명소", "place-pisa", "이탈리아 피사의 사탑", 1.0, 0.5, 0.35),
+        new Sample("명소", "place-bangkok-palace", "태국 방콕 왕궁", 1.0, 0.5, 0.38)
     };
 
     public static bool Photo(Window owner, WidgetApp app, CardSettings settings, bool chooseFile, Sample sample = null)
