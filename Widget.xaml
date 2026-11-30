@@ -1,0 +1,41 @@
+﻿<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="환율 위젯" Width="258" Height="112" SizeToContent="Height" WindowStyle="None"
+        ResizeMode="NoResize" AllowsTransparency="True" Background="Transparent"
+        ShowInTaskbar="False" ShowActivated="False" WindowStartupLocation="Manual" Topmost="True"
+        FontFamily="Segoe UI, Malgun Gothic">
+    <StackPanel>
+    <Border Height="112" x:Name="Card" Background="#B8192433" CornerRadius="13"
+            BorderBrush="#53C3D3E5" BorderThickness="1" Padding="15,10">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="22"/>
+                <RowDefinition Height="42"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <TextBlock x:Name="SourceText" Text="USD / KRW" Margin="0,0,32,0" TextTrimming="CharacterEllipsis" Foreground="#E7EFF8" FontSize="12" VerticalAlignment="Center"/>
+            <Button x:Name="MenuButton" Grid.Row="0" Content="⋯" HorizontalAlignment="Right"
+                    Width="30" Height="22" FontSize="16" Foreground="White" Background="#283E5368"
+                    BorderThickness="0" Cursor="Hand" ToolTip="옵션" AutomationProperties.Name="옵션"/>
+            <StackPanel Grid.Row="1" Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock x:Name="RateText" Text="—" FontSize="32" FontWeight="SemiBold" Foreground="White"
+                           ToolTipService.ShowDuration="20000"/>
+                <TextBlock x:Name="UnitText" Text="원 / 1 USD" Foreground="#D0E0F0" FontSize="11"
+                           Margin="9,0,0,7" VerticalAlignment="Bottom"/>
+            </StackPanel>
+            <TextBlock x:Name="StatusText" Grid.Row="2" Text="매매기준율 조회 중…" Foreground="#DCE8F5"
+                       FontSize="11" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTipService.ShowDuration="15000"/>
+        </Grid>
+    </Border>
+    <Border x:Name="TrendPanel" Visibility="Collapsed" Margin="0,4,0,0" Background="#E1192433"
+            CornerRadius="10" BorderBrush="#53C3D3E5" BorderThickness="1" Padding="15,6">
+        <StackPanel>
+            <TextBlock x:Name="DeltaText" Foreground="#E7EFF8" FontSize="12"/>
+            <Canvas x:Name="TrendChart" Width="224" Height="60" Visibility="Collapsed"
+                    HorizontalAlignment="Center" Margin="0,4,0,0"/>
+            <TextBlock x:Name="TrendAxis" Foreground="#CCD9E7" FontSize="10" Visibility="Collapsed"
+                       HorizontalAlignment="Center"/>
+        </StackPanel>
+    </Border>
+    </StackPanel>
+</Window>
